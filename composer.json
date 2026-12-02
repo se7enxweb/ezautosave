@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/ezautosave",
     "description": "Content editing autosave extension for Exponential Legacy",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
@@ -15,13 +15,14 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "se7enxweb/ezpublish-legacy-installer": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6",
         "se7enxweb/expui": "^1.0.0.1"
     },
     "replace": {
         "se7enxweb/ezautosave-ls": "self.version"
     },
     "extra": {
+        "exponential-extension-name": "ezautosave",
         "ezpublish-legacy-extension-name": "ezautosave"
     }
 }
