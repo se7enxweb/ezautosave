@@ -78,3 +78,5 @@ such a policy):
         as.start();
     });
     </script>
+
+**Official status:** Officially Supported for Exponential 6.
