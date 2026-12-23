@@ -23,8 +23,13 @@ class AutosaveEditAccessTestFunctions extends ezjscServerFunctionsAutosave
 /** A user, an object and a version as the check reads them */
 class AutosaveEditAccessTestUser
 {
-    public function __construct( public bool $registered, public int $id )
+    public $registered;
+    public $id;
+
+    public function __construct( $registered, $id )
     {
+        $this->registered = $registered;
+        $this->id = $id;
     }
 
     public function isRegistered()
@@ -40,8 +45,11 @@ class AutosaveEditAccessTestUser
 
 class AutosaveEditAccessTestVersion
 {
-    public function __construct( public int $creator )
+    public $creator;
+
+    public function __construct( $creator )
     {
+        $this->creator = $creator;
     }
 
     public function attribute( $name )
@@ -52,10 +60,12 @@ class AutosaveEditAccessTestVersion
 
 class AutosaveEditAccessTestObject
 {
-    public array $asked = array();
+    public $asked = array();
+    public $editable;
 
-    public function __construct( public bool $editable )
+    public function __construct( $editable )
     {
+        $this->editable = $editable;
     }
 
     public function editAccess( $version = null )
