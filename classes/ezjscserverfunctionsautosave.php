@@ -66,6 +66,16 @@ class ezjscServerFunctionsAutosave extends ezjscServerFunctions
                 )
             );
         }
+        // Every anonymous visitor is the same user: a draft of one of them is never stored by another
+        if ( !eZUser::currentUser()->isRegistered() )
+        {
+            throw new RuntimeException(
+                ezpI18n::tr(
+                    'extension/ezautosave/autosave',
+                    "You're not allowed to store a version that is not yours"
+                )
+            );
+        }
 
         $db = eZDB::instance();
         $db->begin();
@@ -127,7 +137,7 @@ class ezjscServerFunctionsAutosave extends ezjscServerFunctions
                 )
             );
         }
-        if ( $version->attribute( 'creator_id' ) != eZUser::currentUserID() )
+        if ( !self::mayStore( eZUser::currentUser(), $contentObject, $version ) )
         {
             $db->commit();
             throw new RuntimeException(
@@ -275,6 +285,28 @@ class ezjscServerFunctionsAutosave extends ezjscServerFunctions
 
         $result['preview'] = $tpl->fetch( 'design:content/ajax_preview.tpl' );
         return $result;
+    }
+
+    /**
+     * Whether $user may store input into $version of $object: a registered user, the creator of the draft, who may
+     * edit the object (eZContentObject::editAccess(), the check of content/edit, or canEdit() on a kernel without it).
+     *
+     * @param eZUser $user
+     * @param eZContentObject $object
+     * @param eZContentObjectVersion $version
+     * @return bool
+     */
+    protected static function mayStore( $user, $object, $version )
+    {
+        if ( !$user || !$user->isRegistered() )
+        {
+            return false;
+        }
+        if ( (int)$version->attribute( 'creator_id' ) !== (int)$user->attribute( 'contentobject_id' ) )
+        {
+            return false;
+        }
+        return method_exists( $object, 'editAccess' ) ? (bool)$object->editAccess( $version ) : (bool)$object->canEdit();
     }
 
     /**

@@ -25,6 +25,22 @@ Features
 - Try to save the draft if the editor unexpectedly quits the content
   edit page (back button, close browser, ...)
 
+Permissions
+===========
+
+Saving a draft (`ezautosave::saveDraft`, `::saveDraftPreview`) needs the
+policy *ezjscore / call* with the function list `ezautosave`
+(`ezjscore.ini [ezjscServer_ezautosave] Functions[]=ezautosave`,
+`RequirePolicy=enabled`). Administrators have it through full access, and a
+role that holds *ezjscore / call* without a limitation has it too.
+Exponential 6.0.15 gives the Editor role of a new installation the function
+list; `php bin/php/addeditorpolicies.php --apply` adds it to an existing one.
+Give it to every other role whose users edit content.
+
+A draft is stored only for a signed-in user, into the user's own draft, of an
+object the user may edit (the check of `content/edit`). Anonymous visitors
+never store a draft through the autosave.
+
 Requirements
 ============
 
